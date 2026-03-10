@@ -1,0 +1,16 @@
+.option-row {
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+.option-row:hover {
+  background-color: #f3f3f3;
+}
+
+.no-results {
+  color: #54698d;
+}
+
+.has-error {
+  border-color: #ea001e;
+}

@@ -1,0 +1,89 @@
+<template>
+  <div class="slds-form-element">
+    <label class="slds-form-element__label" for="opportunity-country-lookup">
+      <abbr if:true={required} class="slds-required" title="required">*</abbr>
+      {label}
+    </label>
+
+    <div class="slds-form-element__control">
+      <div class="slds-combobox_container">
+        <div class={comboboxClass} aria-expanded={ariaExpanded} aria-haspopup="listbox" role="combobox">
+          <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+            <input
+              id="opportunity-country-lookup"
+              type="text"
+              class={inputClass}
+              aria-autocomplete="list"
+              autocomplete="off"
+              role="textbox"
+              placeholder={placeholder}
+              value={inputValue}
+              disabled={disabled}
+              readonly={isInputReadonly}
+              required={required}
+              onfocus={handleFocus}
+              onblur={handleBlur}
+              oninput={handleInput}
+            />
+
+            <lightning-icon
+              icon-name="utility:search"
+              size="x-small"
+              alternative-text="Search icon"
+              class={searchIconClass}
+            ></lightning-icon>
+
+            <button
+              title="Remove selected country"
+              onclick={handleClearSelection}
+              class={clearSelectionButtonClass}
+              type="button"
+            >
+              <lightning-icon
+                icon-name="utility:close"
+                size="x-small"
+                alternative-text="Remove selected country"
+                class="slds-button__icon"
+              ></lightning-icon>
+            </button>
+          </div>
+
+          <template if:true={showDropdown}>
+            <div class="slds-dropdown slds-dropdown_fluid slds-dropdown_length-5" role="listbox">
+              <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                <template if:true={hasResults}>
+                  <template for:each={searchResults} for:item="result">
+                    <li key={result.id} role="presentation" class="slds-listbox__item">
+                      <div
+                        class="slds-media slds-listbox__option slds-listbox__option_plain slds-media_small option-row"
+                        role="option"
+                        data-recordid={result.id}
+                        data-title={result.title}
+                        onmousedown={preventBlur}
+                        onclick={handleResultClick}
+                      >
+                        <span class="slds-truncate">{result.title}</span>
+                      </div>
+                    </li>
+                  </template>
+                </template>
+
+                <template if:false={hasResults}>
+                  <li role="presentation" class="slds-listbox__item">
+                    <div class="slds-listbox__option slds-listbox__option_plain">
+                      <span class="slds-truncate no-results">No country found</span>
+                    </div>
+                  </li>
+                </template>
+              </ul>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <template for:each={errorList} for:item="error">
+        <div key={error.id} class="slds-form-element__help">{error.message}</div>
+      </template>
+    </div>
+  </div>
+</template>
